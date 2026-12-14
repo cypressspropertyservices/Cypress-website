@@ -10,7 +10,7 @@ js/config.js            the 2 settings to fill in (booking link, form endpoint)
 js/main.js              menu, booking embed, free trial form
 images/                 photos and logo (see "Photos" below)
 images/report/          page thumbnails of the sample report
-sample-report.pdf       the sample report (add it, see below)
+sample-report.pdf       the sample report (compressed)
 _headers                Cloudflare caching and PDF headers
 tools/                  helper script for the sample report
 ```
@@ -68,7 +68,9 @@ The free plan allows 50 submissions a month. The form sends: company name, addre
 
 Hosting the PDF here (instead of Google Drive) fixes the thumbnail-to-gallery links, because the visitor's browser PDF viewer follows them.
 
-Cloudflare Pages has a **25 MB limit per file**, so the 43.6 MB original must be compressed first:
+`sample-report.pdf` is already here: the 43.6 MB original compressed to about 13 MB (photos at 1024 px, all 111 internal links kept), with the six homepage thumbnails in `images/report/`.
+
+To replace it with a new report later, keep in mind Cloudflare Pages has a **25 MB limit per file**. The helper script compresses it and remakes the thumbnails:
 
 ```bash
 tools/prepare-sample-report.sh "/path/to/Official Inspection Report.pdf"
