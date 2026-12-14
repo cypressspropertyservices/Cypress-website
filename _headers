@@ -1,0 +1,11 @@
+/sample-report.pdf
+  Content-Type: application/pdf
+  Content-Disposition: inline; filename="Cypress-Sample-Inspection-Report.pdf"
+  Cache-Control: public, max-age=86400
+
+/images/*
+  Cache-Control: public, max-age=604800
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
