@@ -1,0 +1,12 @@
+# Only needed if you deploy the reminder Worker from the command line
+# (npx wrangler deploy, run inside this folder). The dashboard steps in the README need no file.
+name = "cypress-booking-reminders"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["0 * * * *"]
+
+[vars]
+SITE_URL = "https://cypresspropertyservices.net"
+# Add the secret with:  npx wrangler secret put CRON_SECRET

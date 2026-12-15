@@ -18,9 +18,11 @@
     });
   }
 
-  /* Booking calendar embed (Calendly or Google Calendar booking page) */
-  var embed = document.getElementById("booking-embed");
-  if (embed && cfg.bookingUrl) {
+  /* Booking: js/booking.js runs the calendar. If online booking isn't switched on yet,
+     it calls this, which embeds the old booking page from config.js (if any). */
+  cfg.onBookingUnavailable = function () {
+    var embed = document.getElementById("booking-embed");
+    if (!embed || !cfg.bookingUrl) return;
     var frame = document.createElement("iframe");
     frame.src = cfg.bookingUrl;
     frame.title = "Book an inspection";
@@ -33,7 +35,7 @@
       direct.href = cfg.bookingUrl;
       direct.hidden = false;
     }
-  }
+  };
 
   /* Free trial form */
   var form = document.getElementById("trial-form");
