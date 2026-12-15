@@ -11,8 +11,8 @@
   --accent-hover: #8E470C;
   --on-dark: #C9D6CE;
   --radius: 16px;
-  --font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-head: "Space Grotesk", Inter, system-ui, sans-serif;
+  --font-body: Archivo, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: Archivo, system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
