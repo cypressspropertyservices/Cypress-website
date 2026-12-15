@@ -16,5 +16,5 @@ window.CYPRESS_CONFIG = {
   freeTrialFormEndpoint: "",
   phoneDisplay: "(831) 275-9200",
   phoneLink: "tel:+18312759200",
-  email: "inspections@cypresspropertyservices.net"
+  email: "info@cypresspropertyservices.net"
 };

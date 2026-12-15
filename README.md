@@ -54,7 +54,7 @@ Until it is set, the Schedule section shows a "Call or text" card instead.
 
 ## 3. Turn on the free trial form
 
-1. Create a free account at https://formspree.io and a new form. Set it to email inspections@cypresspropertyservices.net (or whichever inbox you want).
+1. Create a free account at https://formspree.io and a new form. Set it to email info@cypresspropertyservices.net (or whichever inbox you want).
 2. Copy the form endpoint, which looks like `https://formspree.io/f/abcdwxyz`.
 3. Paste it into `js/config.js`:
 
@@ -86,9 +86,5 @@ Drop these files into `images/` and they appear automatically (placeholders show
 | --- | --- | --- |
 | `logo.png` | header, next to the name | 200×200, transparent |
 | `hero.jpg` | big photo at the top (darkened behind the text) | 2000×1200 |
-| `service-move-in.jpg` | Move-In/Move-Out card | 1200×750 |
-| `service-annual-safety.jpg` | Annual Safety card | 1200×750 |
-| `service-commercial.jpg` | Commercial card | 1200×750 |
-| `owners.jpg` | Jack and Cole | 1200×900 |
 
 Keep each photo under about 400 KB (https://squoosh.app does this in the browser).

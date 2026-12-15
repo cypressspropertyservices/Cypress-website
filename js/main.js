@@ -81,7 +81,7 @@
   }
 
   /* Photo slots: hide the placeholder label once a real photo loads, hide the logo box if no logo file yet */
-  var slots = document.querySelectorAll(".service-photo, .about-photo, .brand-logo, .report-thumb");
+  var slots = document.querySelectorAll(".brand-logo, .report-thumb");
   Array.prototype.forEach.call(slots, function (el) {
     var bg = getComputedStyle(el).backgroundImage;
     var m = bg && bg.match(/url\(["']?([^"')]+)["']?\)/);
