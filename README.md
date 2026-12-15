@@ -6,8 +6,13 @@ The new website for cypresspropertyservices.net. It is plain HTML and CSS with n
 index.html              the homepage (all sections)
 404.html                "page not found" page
 css/styles.css          all styling
-js/config.js            the 2 settings to fill in (booking link, form endpoint)
-js/main.js              menu, booking embed, free trial form
+js/config.js            site settings (backup booking link, spam check key, form endpoint)
+js/main.js              menu, free trial form
+js/booking.js           the booking calendar, and the reschedule/cancel page
+booking.html            page clients open from their email to reschedule or cancel
+functions/              booking backend (Cloudflare Pages Functions): Google Calendar, Gmail
+functions/_lib/settings.js  booking hours and rules
+reminder-worker/        hourly timer that sends reminder emails (see section 2)
 images/                 photos and logo (see "Photos" below)
 images/report/          page thumbnails of the sample report
 sample-report.pdf       the sample report (compressed)
@@ -37,20 +42,87 @@ Do this only once you're happy with the `.pages.dev` version; until then the Goo
 2. Cloudflare shows the DNS records to add. The simplest path is to move the domain's DNS to Cloudflare (free); Cloudflare walks you through it. If you keep DNS where it is now, add the CNAME record it shows for `www`.
 3. In Google Sites, remove the custom domain once the new site is showing, so the two don't conflict.
 
-## 2. Turn on online booking
+## 2. Turn on online booking (your own calendar)
 
-Hours are 7 days a week, 8 AM to 6 PM, with holidays blocked. Either service works and both are free:
+The Schedule section runs the site's own booking calendar. It reads your free and busy times from Google Calendar, puts each booking on your calendar, and emails the client from your Gmail: a confirmation with a calendar invite, a reminder the day before, and notices when they reschedule or cancel. Every email has a link where the client can reschedule or cancel. You get a copy of each booking at info@cypresspropertyservices.net, and replying to it writes straight to the client. Nothing here costs money: it uses Cloudflare's free plan and your Google account.
 
-- **Calendly (free plan):** create one event type (for example "Property inspection", 60 min). Under **Availability** set every day 8:00 AM–6:00 PM, and use **Date-specific hours → Unavailable** to block holidays. Copy the event link.
-- **Google Calendar appointment schedule:** in Google Calendar, **Create → Appointment schedule**, set every day 8 AM–6 PM, and block holidays by adding all-day "busy" events (or date-specific hours). Open the booking page and copy its link.
+**Rules** (change them in `functions/_lib/settings.js`): Monday to Friday, 8 AM to 7 PM Pacific; 1-hour inspections, with start times every 30 minutes; 30 minutes kept free before and after each inspection for travel; at least 24 hours' notice; up to 60 days ahead.
 
-Paste the link into `js/config.js`:
+**Blocking time off:** add an event to your Google Calendar and make sure it shows as **Busy**. All-day events are set to **Free** by default, so for a holiday open the event and change **Free** to **Busy**. You can also list holiday dates under `blockedDates` in the settings file.
 
-```js
-bookingUrl: "https://calendly.com/your-name/property-inspection",
-```
+**Changing a booking yourself:** each calendar event has the client's details and a "Reschedule or cancel" link in its description. Use that link, not Google Calendar, so the client gets an email. If you drag an event to a new time in Google Calendar, the reminder follows the new time, but the client isn't told.
 
-Until it is set, the Schedule section shows a "Call or text" card instead.
+Until the setup below is done, the Schedule section shows the Calendly page from `js/config.js` (`bookingUrl`). Once your own calendar works, set `bookingUrl: ""` to drop Calendly completely.
+
+The setup takes about 20 minutes, in four parts.
+
+### Part A: give the site access to your Google Calendar and Gmail
+
+Use the Google account whose calendar you book inspections on, ideally the one that owns info@cypresspropertyservices.net, because the emails are sent from it.
+
+1. Go to https://console.cloud.google.com and sign in with that account. Accept the terms if asked.
+2. At the top, click the project picker, then **New project**. Name it `Cypress Booking` and click **Create**. Make sure it is selected in the project picker.
+3. Search the top bar for **Google Calendar API**, open it and click **Enable**. Do the same for **Gmail API**.
+4. Search for **Google Auth Platform** and open it, then click **Get started**:
+   - App name `Cypress Booking`, and your email as the support email.
+   - **Audience:** if your account is Google Workspace (a paid business account at @cypresspropertyservices.net), choose **Internal**. Otherwise choose **External**.
+   - Contact email: yours. Agree and click **Create**.
+5. **Only if you chose External:** open **Audience** in the left menu and click **Publish app**, then confirm, so the status reads **In production**. This matters: in "Testing" status Google cuts the connection after 7 days. You do not need to submit the app for verification.
+6. Open **Clients** in the left menu, then **Create client**:
+   - Application type **Web application**, name `Cypress booking`.
+   - Under **Authorized redirect URIs** click **Add URI** and paste `https://developers.google.com/oauthplayground`
+   - Click **Create**. Copy the **Client ID** and **Client secret** somewhere safe for the next steps.
+7. Open https://developers.google.com/oauthplayground
+   - Click the gear icon at the top right, tick **Use your own OAuth credentials**, and paste the Client ID and Client secret.
+   - In the box on the left that says **Input your own scopes**, paste this (one line, with spaces):
+     `https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/gmail.send`
+   - Click **Authorize APIs** and sign in with the same Google account. If Google says the app isn't verified, click **Advanced**, then **Go to Cypress Booking**. That warning is about your own app, and only you ever see it. Allow both permissions.
+   - Click **Exchange authorization code for tokens**. Copy the **Refresh token** (it is long and often starts with `1//`).
+
+### Part B: add the settings to Cloudflare Pages
+
+1. Make two long random passwords (any password generator, 32 characters or more, letters and numbers only). One is the **booking secret**, the other is the **reminder secret**. You don't need to remember them.
+2. In the Cloudflare dashboard open **Workers & Pages**, then your site's Pages project, then **Settings → Variables and Secrets**. For **Production**, add each of these as type **Secret**:
+
+| Name | Value |
+| --- | --- |
+| `GOOGLE_CLIENT_ID` | Client ID from Part A |
+| `GOOGLE_CLIENT_SECRET` | Client secret from Part A |
+| `GOOGLE_REFRESH_TOKEN` | Refresh token from Part A |
+| `BOOKING_SECRET` | the booking secret |
+| `CRON_SECRET` | the reminder secret |
+
+   Optional settings (type **Text**):
+   - `SITE_URL`: your site's address, for example `https://cypresspropertyservices.net`, used in email links. Without it, links use whatever address the client booked from.
+   - `OWNER_EMAIL`: where your booking notices go, and the reply-to address. Default info@cypresspropertyservices.net.
+   - `MAIL_FROM`: the "from" address on emails. Default is `OWNER_EMAIL`. It must be your Google account's own address or one of its Gmail "Send mail as" addresses; if it isn't, Gmail sends from the account's own address instead.
+   - `CALENDAR_ID`: the calendar bookings go on. Default is your main calendar. To use another of your calendars, copy its **Calendar ID** from Google Calendar **Settings → (the calendar) → Integrate calendar**.
+   - `BUSY_CALENDAR_IDS`: other calendars, comma separated, whose events should also block booking times (for example a personal calendar shared with this account).
+3. Open **Deployments**, and on the latest one choose **Retry deployment** (settings only apply to new deployments).
+4. Open your site and go to **Schedule Inspection**. You should see your calendar with open times. Book a test inspection with your own email, then check that the event is on your Google Calendar and both emails arrived. Cancel it with the link in the email.
+
+### Part C: turn on reminder emails
+
+Pages can't run on a timer, so a tiny separate Worker (free) asks the site every hour to send reminders that are due.
+
+1. In the Cloudflare dashboard open **Workers & Pages → Create → Create Worker** (start from "Hello World"). Name it `cypress-booking-reminders` and click **Deploy**.
+2. Click **Edit code**, delete what's there, paste the whole of `reminder-worker/worker.js` from this repository, and click **Deploy**.
+3. Go back to the Worker and open **Settings**:
+   - Under **Variables and Secrets** add `SITE_URL` (type Text) with your site address, such as `https://cypresspropertyservices.net` (or the `.pages.dev` address until the domain moves), and `CRON_SECRET` (type Secret) with the same reminder secret as in Part B.
+   - Under **Trigger Events** click **Add → Cron Triggers**, and enter `0 * * * *` (every hour). Save.
+4. To test it, open the Worker's address with `?key=` and your reminder secret on the end, for example `https://cypress-booking-reminders.yourname.workers.dev/?key=...`. It should show `{"ok":true,"sent":0,...}`.
+
+Clients get one reminder about 24 hours before. Someone who books (or reschedules) less than about 26 hours ahead doesn't get one, since their confirmation just arrived.
+
+### Part D (optional): spam protection
+
+The booking form has a hidden spam trap already. If spam bookings ever get through, turn on Cloudflare Turnstile (free): in the Cloudflare dashboard open **Turnstile → Add widget**, add your domain(s), and choose **Managed**. Put the **site key** in `js/config.js` as `turnstileSiteKey`, and add the **secret key** to the Pages project as a Secret named `TURNSTILE_SECRET_KEY`, then redeploy.
+
+### If something goes wrong
+
+- **The Schedule section shows the Calendly page or "call or text"** instead of your calendar: one of the five Part B secrets is missing or wrong, or the deployment wasn't retried after adding them.
+- **"We couldn't load the calendar"**: Google refused the request. In the Pages project open **Deployments → (latest) → Functions → Real-time logs** and load the page again to see why. `invalid_grant` means the refresh token is wrong or expired: repeat step 7 of Part A (and check step 5), then update `GOOGLE_REFRESH_TOKEN`.
+- **Bookings work but no emails arrive**: check that Gmail API is enabled (Part A step 3) and that you allowed the Gmail permission in step 7.
 
 ## 3. Turn on the free trial form
 
