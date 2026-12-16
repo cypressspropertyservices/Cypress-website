@@ -11,7 +11,7 @@
   --accent-hover: #163A28;
   --charcoal: #1F2421;
   --stone: #F3F2EE;
-  --brass: #8A6D45;
+  --brass: #6E757C;
   --on-dark: #C9D6CE;
   --radius: 16px;
   --font-body: Archivo, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -122,6 +122,7 @@ input, select, textarea, button { font: inherit; }
 
 /* Schedule */
 .schedule { background: var(--stone); }
+.schedule .section { padding-top: 48px; }
 .booking-embed { background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
 .booking-embed iframe { display: block; width: 100%; height: 760px; border: 0; }
 .booking-fallback { padding: 56px 32px; text-align: center; max-width: 620px; margin: 0 auto; }
@@ -331,7 +332,7 @@ input, select, textarea, button { font: inherit; }
 }
 
 /* Photo reel: decorative, slow, pauses on hover */
-.reel { overflow: hidden; padding: 0 0 56px; }
+.reel { overflow: hidden; padding: 0; }
 .reel-track { display: flex; gap: 14px; width: max-content; animation: reel 60s linear infinite; }
 .reel:hover .reel-track { animation-play-state: paused; }
 .reel img { height: 104px; width: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
@@ -345,3 +346,5 @@ input, select, textarea, button { font: inherit; }
 .trial-banner h2 { font-size: clamp(24px, 3vw, 32px); margin-top: 10px; }
 .trial-banner p { margin: 8px 0 0; color: #DCE9E1; font-size: 17px; }
 .trial-page h1 { font-size: clamp(32px, 4vw, 44px); margin-top: 16px; }
+.trial-banner .trial-terms { margin: 16px 0 0; gap: 10px; font-size: 16px; }
+.trial-banner .trial-terms li::after { border-color: var(--accent); }
