@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free trial inspection | Cypress Property Services</title>
+<title>Complimentary inspection | Cypress Property Services</title>
 <meta name="description" content="Move-in/move-out, tenant-in-place and commercial property inspections across Monterey and Santa Cruz counties. Detailed PDF reports with time-stamped photos, delivered within 24 hours.">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- Promo bar -->
-<div class="promo-bar"><div class="container promo-inner"><span class="promo-area">Proudly serving Monterey and Santa Cruz counties</span><a href="#trial-form">Book a free trial inspection today! <span>Claim yours</span></a></div></div>
+<div class="promo-bar"><div class="container promo-inner"><span class="promo-area">Proudly serving Monterey and Santa Cruz counties</span><a href="#trial-form">Your first inspection with us is free! <span>Claim yours</span></a></div></div>
 
 <!-- Header -->
 <header class="site-header">
@@ -43,23 +43,23 @@
 <section id="free-trial" class="trial trial-page">
   <div class="container section trial-inner">
     <div class="trial-intro">
-      <span class="pill">Free trial</span>
-      <h1>Book a free trial inspection today!</h1>
+      <span class="pill">Complimentary inspection</span>
+      <h1>Your first inspection with us is free!</h1>
       <ul class="trial-terms">
-        <li>One free inspection per company, on one rental or one commercial property.</li>
+        <li>One complimentary inspection per firm, on your first booking only.</li>
         <li>See the report for yourself on one of your own properties, at no cost.</li>
         <li>We'll confirm your date and time by phone or email within one business day.</li>
       </ul>
     </div>
 
     <form id="trial-form" class="trial-form" novalidate>
-      <input type="hidden" name="_subject" value="Free trial inspection request">
+      <input type="hidden" name="_subject" value="Complimentary inspection request">
       <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <fieldset>
         <label class="full">Company name<input type="text" name="company_name" required autocomplete="organization"></label>
         <label>Company phone<input type="tel" name="company_phone" required autocomplete="tel"></label>
-        <label><span>Properties managed <span class="opt">(optional)</span></span><input type="text" name="portfolio_size" placeholder="e.g. 40 units"></label>
+        <label>Properties managed<input type="text" name="portfolio_size" required placeholder="e.g. 40 units"></label>
       </fieldset>
 
       <fieldset>
@@ -75,9 +75,10 @@
         <label class="full">Property address<input type="text" name="property_address" required placeholder="Street, unit, city, ZIP"></label>
         <div class="full radio-group" role="radiogroup" aria-label="Property type">
           <span class="radio-label">Property type</span>
-          <label class="radio"><input type="radio" name="property_type" value="Residential rental" required> Residential rental</label>
+          <label class="radio"><input type="radio" name="property_type" value="Residential unit" required> Residential unit</label>
           <label class="radio"><input type="radio" name="property_type" value="Commercial space"> Commercial space</label>
         </div>
+        <label class="full">Key pickup / lockbox details<textarea name="access_details" rows="3" required placeholder="e.g. Lockbox on front door, code 1234, or pick up keys at our office"></textarea></label>
         <label>Requested date<input type="date" name="requested_date" required></label>
         <label>Preferred time
           <select name="requested_time" required>
@@ -87,10 +88,10 @@
             <option>4:00 PM</option><option>5:00 PM</option><option>Flexible</option>
           </select>
         </label>
-        <label class="full check"><input type="checkbox" name="terms_ack" value="yes" required> I understand the free trial is limited to one inspection per company, for one rental or one commercial property.</label>
+        <label class="full check"><input type="checkbox" name="terms_ack" value="yes" required> I understand one complimentary inspection per firm.</label>
       </fieldset>
 
-      <button type="submit" class="btn btn-accent btn-block">Request my free inspection</button>
+      <button type="submit" class="btn btn-accent btn-block">Request my complimentary inspection</button>
       <p id="trial-status" class="form-status" role="status" hidden></p>
     </form>
   </div>

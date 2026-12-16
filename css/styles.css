@@ -93,7 +93,9 @@ input, select, textarea, button { font: inherit; }
 
 /* Services */
 .services { background: var(--stone); }
-.services .section { padding-bottom: 48px; }
+.services .section { padding-top: 48px; padding-bottom: 48px; }
+.services .eyebrow { margin-bottom: 8px; }
+.services .section-title { margin-bottom: 32px; }
 .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
 .service-card { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; background: #fff; transition: box-shadow .2s, transform .2s; }
 .service-card:hover { box-shadow: 0 12px 32px rgba(20,35,27,.10); transform: translateY(-2px); }
