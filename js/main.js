@@ -66,7 +66,7 @@
   }
 
   /* Photo slots: hide the placeholder label once a real photo loads, hide the logo box if no logo file yet */
-  var slots = document.querySelectorAll(".brand-logo, .report-thumb");
+  var slots = document.querySelectorAll(".report-thumb");
   Array.prototype.forEach.call(slots, function (el) {
     var bg = getComputedStyle(el).backgroundImage;
     var m = bg && bg.match(/url\(["']?([^"')]+)["']?\)/);
@@ -76,6 +76,10 @@
     img.onerror = function () { el.classList.add("no-photo"); };
     img.src = m[1];
   });
+
+  /* Duplicate the photo reel so it loops seamlessly */
+  var track = document.querySelector(".reel-track");
+  if (track) track.innerHTML += track.innerHTML.replace(/<img /g, '<img aria-hidden="true" ');
 
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
