@@ -52,7 +52,9 @@ The Schedule section runs the site's own booking calendar. It reads your free an
 
 **Changing a booking yourself:** each calendar event has the client's details and a "Reschedule or cancel" link in its description. Use that link, not Google Calendar, so the client gets an email. If you drag an event to a new time in Google Calendar, the reminder follows the new time, but the client isn't told.
 
-Until the setup below is done, the Schedule section shows the Calendly page from `js/config.js` (`bookingUrl`). Once your own calendar works, set `bookingUrl: ""` to drop Calendly completely.
+Until the setup below is done (or if Google ever refuses the connection), the Schedule section shows a "Call or text to book" card instead of the calendar.
+
+**Setup check:** open `/api/status` on your site (for example `https://cypress-website.pages.dev/api/status`). It lists which of the five secrets Cloudflare can see and whether Google accepts them, without showing their values. `"ready": true` means the calendar is working.
 
 The setup takes about 20 minutes, in four parts.
 
@@ -120,7 +122,7 @@ The booking form has a hidden spam trap already. If spam bookings ever get throu
 
 ### If something goes wrong
 
-- **The Schedule section shows the Calendly page or "call or text"** instead of your calendar: one of the five Part B secrets is missing or wrong, or the deployment wasn't retried after adding them.
+- **The Schedule section shows "Call or text to book"** instead of your calendar: open `/api/status`. A `MISSING` setting means it wasn't added under **Production** or the deployment wasn't retried after adding it. `invalid_grant` means the refresh token is wrong or expired (repeat Part A step 7, and check step 5). `invalid_client` means the Client ID or secret is wrong. `accessNotConfigured` or `SERVICE_DISABLED` means the Calendar API isn't enabled (Part A step 3).
 - **"We couldn't load the calendar"**: Google refused the request. In the Pages project open **Deployments → (latest) → Functions → Real-time logs** and load the page again to see why. `invalid_grant` means the refresh token is wrong or expired: repeat step 7 of Part A (and check step 5), then update `GOOGLE_REFRESH_TOKEN`.
 - **Bookings work but no emails arrive**: check that Gmail API is enabled (Part A step 3) and that you allowed the Gmail permission in step 7.
 

@@ -18,25 +18,6 @@
     });
   }
 
-  /* Booking: js/booking.js runs the calendar. If online booking isn't switched on yet,
-     it calls this, which embeds the old booking page from config.js (if any). */
-  cfg.onBookingUnavailable = function () {
-    var embed = document.getElementById("booking-embed");
-    if (!embed || !cfg.bookingUrl) return;
-    var frame = document.createElement("iframe");
-    frame.src = cfg.bookingUrl;
-    frame.title = "Book an inspection";
-    frame.loading = "lazy";
-    embed.innerHTML = "";
-    embed.appendChild(frame);
-    embed.classList.add("has-embed");
-    var direct = document.getElementById("booking-direct");
-    if (direct) {
-      direct.href = cfg.bookingUrl;
-      direct.hidden = false;
-    }
-  };
-
   /* Free trial form */
   var form = document.getElementById("trial-form");
   if (form) {

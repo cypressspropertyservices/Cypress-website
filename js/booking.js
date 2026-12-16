@@ -268,8 +268,7 @@
       if (top < 0 || top > window.innerHeight * 0.6) app.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    // Show a loading state right away; fall back to the call/text card (or the
-    // Calendly embed, if config.js still has bookingUrl) when booking isn't switched on.
+    // Show a loading state right away; fall back to the call/text card if the calendar can't load.
     stages.pick.innerHTML = '<div class="bk-loading">Loading open times…</div>';
     app.hidden = false;
     if (fallback) fallback.hidden = true;
@@ -278,7 +277,7 @@
       if (j && j.ok) return;
       app.hidden = true;
       if (fallback) fallback.hidden = false;
-      if (typeof cfg.onBookingUnavailable === "function") cfg.onBookingUnavailable();
+      if (window.console) console.warn("Booking calendar unavailable:", j && (j.error || j.httpStatus), "- open /api/status to check the setup.");
     });
 
     function showForm(iso) {
