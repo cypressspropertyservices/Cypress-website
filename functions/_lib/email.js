@@ -133,7 +133,8 @@ function clientRows(b) {
     ["When", formatLong(b.start, TZ)],
     ["Length", "About 1 hour"],
     ["Property", b.address],
-    ["Company", b.company]
+    ["Company", b.company],
+    ["Key pickup / lockbox", b.access || "not given"]
   ];
 }
 
@@ -146,7 +147,8 @@ function ownerRows(b) {
     ["Company", b.company],
     ["Company phone", b.phone],
     ["Property", b.address],
-    ["Properties", b.properties || "not given"]
+    ["Properties", b.properties || "not given"],
+    ["Key pickup / lockbox", b.access || "not given"]
   ];
 }
 
