@@ -71,6 +71,7 @@ input, select, textarea, button { font: inherit; }
 .brand-mark { height: 46px; width: auto; }
 .brand-text { height: 36px; width: auto; }
 .site-nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; }
+.site-nav a { white-space: nowrap; }
 .site-nav a:not(.btn) { color: var(--ink); text-decoration: none; }
 .site-nav a:not(.btn):hover { color: var(--green); text-decoration: underline; }
 .site-nav .nav-phone { color: var(--green); font-weight: 600; }
@@ -188,7 +189,7 @@ input, select, textarea, button { font: inherit; }
   .trial-inner { grid-template-columns: 1fr; gap: 32px; }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 24px 20px; border-bottom: 1px solid #E2E8E4; box-shadow: 0 10px 20px rgba(0,0,0,.06); }
   .site-nav.is-open { display: flex; }
@@ -352,5 +353,5 @@ input, select, textarea, button { font: inherit; }
 .trial-banner .trial-terms li::after { border-color: var(--accent); }
 
 /* Customizable reports notice */
-.custom-note { width: fit-content; max-width: 100%; margin: 32px auto 0; padding: 20px 32px; background: #fff; color: var(--ink); border: 1px solid #DCE3DE; border-radius: 14px; box-shadow: 0 6px 18px rgba(31,36,33,.08); font-size: 19px; font-weight: 700; text-align: center; }
+.custom-note { width: fit-content; max-width: 100%; margin: -8px 0 32px; padding: 20px 32px; background: #fff; color: var(--ink); border: 1px solid #DCE3DE; border-radius: 14px; box-shadow: 0 6px 18px rgba(31,36,33,.08); font-size: 19px; font-weight: 700; text-align: center; }
 @media (max-width: 600px) { .custom-note { font-size: 16px; padding: 16px 20px; } }
