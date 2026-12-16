@@ -292,7 +292,7 @@
         "</div>" +
         '<form class="bk-form" novalidate>' +
           '<fieldset class="bk-types"><legend>Inspection type</legend><div class="bk-chips">' + types + "</div>" +
-            '<p class="bk-hint">Want a free trial inspection? <a href="#free-trial">Request it with the free trial form</a> instead.</p></fieldset>' +
+            '<p class="bk-hint">First inspection with us? <a href="#free-trial">Request a complimentary inspection</a> instead.</p></fieldset>' +
           '<div class="bk-fields">' +
             '<label>Full name<input type="text" name="name" required autocomplete="name" maxlength="100"></label>' +
             '<label>Email<input type="email" name="email" required autocomplete="email" maxlength="200"></label>' +

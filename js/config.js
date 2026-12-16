@@ -3,7 +3,7 @@
  *
  * Online booking runs on the site's own calendar (js/booking.js and the functions/ folder),
  * connected to your Google Calendar. Its hours and rules live in functions/_lib/settings.js.
- * The free trial form below it is handled by the same backend (functions/api/free-trial.js).
+ * The complimentary inspection request form is handled by the same backend (functions/api/free-trial.js).
  *
  * turnstileSiteKey
  *   Optional free Cloudflare Turnstile spam check on the booking form (see README). Leave "" for none.

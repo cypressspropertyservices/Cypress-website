@@ -18,7 +18,7 @@
     });
   }
 
-  /* Free trial form */
+  /* Complimentary inspection request form (complimentary-inspection.html) */
   var form = document.getElementById("trial-form");
   if (form) {
     var dateInput = form.querySelector('input[type="date"]');
@@ -40,6 +40,7 @@
       e.preventDefault();
       if (!form.reportValidity()) return;
       var btn = form.querySelector('button[type="submit"]');
+      var label = btn.textContent;
       btn.disabled = true;
       btn.textContent = "Sending…";
       // Sent to the site's own backend (functions/api/free-trial.js): it emails the request
@@ -54,13 +55,13 @@
         return res.json().catch(function () { return {}; }).then(function (j) {
           if (!res.ok || !j.ok) throw new Error(j.message || "");
           form.reset();
-          show("Thank you! We received your request and emailed you a copy. We'll contact you within one business day to confirm your free inspection. It isn't booked until we confirm.", true);
+          show("Thank you! We received your request and emailed you a copy. We'll contact you within one business day to confirm your complimentary inspection. It isn't booked until we confirm.", true);
         });
       }).catch(function (err) {
         show((err && err.message ? err.message + " " : "Sorry, that didn't go through. ") + "You can also call or text " + cfg.phoneDisplay + ".", false);
       }).then(function () {
         btn.disabled = false;
-        btn.textContent = "Request my free inspection";
+        btn.textContent = label;
       });
     });
   }

@@ -7,7 +7,7 @@ index.html              the homepage (all sections)
 404.html                "page not found" page
 css/styles.css          all styling
 js/config.js            site settings (backup booking link, spam check key, form endpoint)
-js/main.js              menu, free trial form (sends to functions/api/free-trial.js)
+js/main.js              menu, complimentary inspection form (sends to functions/api/free-trial.js)
 js/booking.js           the booking calendar, and the reschedule/cancel page
 booking.html            page clients open from their email to reschedule or cancel
 functions/              booking backend (Cloudflare Pages Functions): Google Calendar, Gmail
@@ -126,15 +126,15 @@ The booking form has a hidden spam trap already. If spam bookings ever get throu
 - **"We couldn't load the calendar"**: Google refused the request. In the Pages project open **Deployments → (latest) → Functions → Real-time logs** and load the page again to see why. `invalid_grant` means the refresh token is wrong or expired: repeat step 7 of Part A (and check step 5), then update `GOOGLE_REFRESH_TOKEN`.
 - **Bookings work but no emails arrive**: check that Gmail API is enabled (Part A step 3) and that you allowed the Gmail permission in step 7.
 
-## 3. Free trial requests
+## 3. Complimentary Inspection requests
 
-The free trial form under the calendar needs no extra setup: it uses the same Google connection as the booking calendar. Free trials are not booked on the calendar. When someone sends the form:
+The Complimentary Inspection form (`complimentary-inspection.html`, first booking only, one per firm) needs no extra setup: it uses the same Google connection as the booking calendar. Complimentary inspections are not booked on the calendar. When someone sends the form:
 
-- You get an email at info@cypresspropertyservices.net with everything they entered: company, company phone, properties managed, their name, role, email and direct phone, the property address and type, and the requested date and time. Replying to it writes straight to them.
+- You get an email at info@cypresspropertyservices.net with everything they entered: company, company phone, properties managed, their name, role, email and direct phone, the property address and type, the requested date and time, and the access details (key pickup, lockbox). Replying to it writes straight to them.
 - They get an email saying the request was received and isn't booked until you confirm.
 - Nothing is added to your calendar. Contact them, agree on a time, and add it to your calendar yourself (or book it for them in the calendar as a Move-In, Move-Out, Tenant in Place or Commercial inspection, which sends them the usual confirmation and reminder).
 
-The calendar's inspection types are set in `functions/_lib/settings.js` and no longer include Free Trial.
+The calendar's inspection types are set in `functions/_lib/settings.js` and don't include the Complimentary Inspection.
 
 ## 4. Add the sample report
 
