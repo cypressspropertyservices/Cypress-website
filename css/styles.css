@@ -52,16 +52,19 @@ input, select, textarea, button { font: inherit; }
 .btn:disabled { opacity: .7; cursor: wait; transform: none; }
 
 /* Promo bar */
-.promo-bar { display: block; background: var(--green); color: #fff; text-align: center; padding: 12px 20px; font-size: 15px; font-weight: 600; text-decoration: none; }
-.promo-bar span { text-decoration: underline; }
-.promo-bar:hover { color: #fff; background: #183f2c; }
+.promo-bar { background: var(--green); color: #fff; font-size: 15px; font-weight: 600; }
+.promo-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-top: 10px; padding-bottom: 10px; }
+.promo-area { font-weight: 500; color: #DCE9E1; }
+.promo-bar a { color: #fff; text-decoration: none; }
+.promo-bar a span { text-decoration: underline; }
 
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid #E2E8E4; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-.brand-logo { width: 44px; height: 44px; border-radius: 8px; background: var(--mint) url("../images/logo.png") center / contain no-repeat; flex: none; }
-.brand-name { font-family: var(--font-head); font-weight: 700; font-size: 20px; }
+.brand { gap: 10px; }
+.brand-mark { height: 46px; width: auto; }
+.brand-text { height: 36px; width: auto; }
 .site-nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; }
 .site-nav a:not(.btn) { color: var(--ink); text-decoration: none; }
 .site-nav a:not(.btn):hover { color: var(--green); text-decoration: underline; }
@@ -70,7 +73,7 @@ input, select, textarea, button { font: inherit; }
 
 /* Hero */
 .hero { position: relative; color: #fff; min-height: 560px; display: flex; align-items: center;
-  background: linear-gradient(rgba(12,24,18,.68), rgba(12,24,18,.68)), url("../images/hero.jpg") center / cover no-repeat, #2C4A3B; }
+  background: linear-gradient(90deg, rgba(14,20,17,.86) 0%, rgba(14,20,17,.62) 60%, rgba(14,20,17,.35) 100%), url("../images/photos/ocean-view.jpg") center / cover no-repeat, #2C4A3B; }
 .hero-inner { padding-top: 96px; padding-bottom: 96px; width: 100%; }
 .hero h1 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08; max-width: 900px; font-weight: 700; }
 .hero-sub { margin: 24px 0 0; font-size: 20px; max-width: 640px; color: #E3ECE6; }
@@ -167,7 +170,6 @@ input, select, textarea, button { font: inherit; }
 /* Sticky mobile bar */
 .mobile-bar { display: none; }
 
-.brand-logo.no-photo { display: none; }
 .report-thumb.no-photo { background-color: #F4F6F5; }
 .report-thumb.no-photo::before { content: "Page preview"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; }
 
@@ -181,7 +183,7 @@ input, select, textarea, button { font: inherit; }
   .site-nav.is-open { display: flex; }
   .site-nav a:not(.btn) { padding: 12px 0; border-bottom: 1px solid #EEF1EF; }
   .site-nav .btn { margin-top: 12px; }
-  .brand-name { font-size: 17px; }
+  .brand-mark { height: 38px; } .brand-text { height: 24px; }
 }
 
 @media (max-width: 640px) {
@@ -318,3 +320,12 @@ input, select, textarea, button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .bk-time, .bk-chip span { transition: none; }
 }
+
+/* Photo reel: decorative, slow, pauses on hover */
+.reel { overflow: hidden; background: #fff; padding: 20px 0; }
+.reel-track { display: flex; gap: 14px; width: max-content; animation: reel 60s linear infinite; }
+.reel:hover .reel-track { animation-play-state: paused; }
+.reel img { height: 150px; width: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
+@keyframes reel { to { transform: translateX(calc(-50% - 7px)); } }
+@media (max-width: 640px) { .reel img { height: 110px; } .promo-inner { justify-content: center; text-align: center; } .promo-area { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .reel-track { animation: none; } .reel { overflow-x: auto; } }
