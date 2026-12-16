@@ -292,7 +292,7 @@
         "</div>" +
         '<form class="bk-form" novalidate>' +
           '<fieldset class="bk-types"><legend>Inspection type</legend><div class="bk-chips">' + types + "</div>" +
-            '<p class="bk-hint bk-trial-hint" hidden>The free trial is one inspection per company, for one rental or one commercial property.</p></fieldset>' +
+            '<p class="bk-hint">Want a free trial inspection? <a href="#free-trial">Request it with the free trial form</a> instead.</p></fieldset>' +
           '<div class="bk-fields">' +
             '<label>Full name<input type="text" name="name" required autocomplete="name" maxlength="100"></label>' +
             '<label>Email<input type="email" name="email" required autocomplete="email" maxlength="200"></label>' +
@@ -300,7 +300,6 @@
             '<label>Company phone<input type="tel" name="phone" required autocomplete="tel" maxlength="40"></label>' +
             '<label class="full">Property address<input type="text" name="address" required placeholder="Street, unit, city, ZIP" autocomplete="street-address" maxlength="300"></label>' +
             '<label><span>Number of properties <span class="opt">(optional)</span></span><input type="text" name="properties" placeholder="e.g. 1, or 12 units" maxlength="60"></label>' +
-            '<label class="full"><span>Access notes <span class="opt">(optional)</span></span><textarea name="notes" rows="3" maxlength="1500" placeholder="Lockbox code, gate code, tenant contact, parking, pets…"></textarea></label>' +
           "</div>" +
           '<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
           '<div class="bk-turnstile"></div>' +
@@ -314,9 +313,6 @@
       var err = stages.form.querySelector(".bk-error");
       var ts = renderTurnstile(stages.form.querySelector(".bk-turnstile"));
       stages.form.querySelector(".bk-change").addEventListener("click", function () { show("pick"); });
-      form.addEventListener("change", function (e) {
-        if (e.target.name === "type") stages.form.querySelector(".bk-trial-hint").hidden = e.target.value !== "Free Trial";
-      });
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         err.hidden = true;
@@ -327,7 +323,7 @@
         btn.disabled = true;
         btn.textContent = "Booking…";
         var body = { start: iso, turnstileToken: ts && ts.token };
-        ["type", "name", "email", "company", "phone", "address", "properties", "notes", "website"].forEach(function (k) {
+        ["type", "name", "email", "company", "phone", "address", "properties", "website"].forEach(function (k) {
           body[k] = form.elements[k].value;
         });
         api("/book", body).then(function (j) {
@@ -355,7 +351,7 @@
           "<h3>You're booked</h3>" +
           '<p class="bk-done-when">' + esc(fmtWhen(j.start, s.timezone)) + "</p>" +
           '<ul class="bk-done-list">' +
-            "<li>" + ICON_CLOCK + "<span>" + esc(body.type === "Free Trial" ? "Free Trial Inspection" : body.type + " Inspection") + ", about " + s.durationMinutes / 60 + " hour</span></li>" +
+            "<li>" + ICON_CLOCK + "<span>" + esc(body.type + " Inspection") + ", about " + s.durationMinutes / 60 + " hour</span></li>" +
             "<li>" + ICON_PIN + "<span>" + esc(body.address) + "</span></li>" +
           "</ul>" +
           "<p>We've emailed a confirmation and calendar invite to <strong>" + esc(j.email) + "</strong>, and we'll send a reminder the day before.</p>" +

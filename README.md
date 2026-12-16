@@ -7,7 +7,7 @@ index.html              the homepage (all sections)
 404.html                "page not found" page
 css/styles.css          all styling
 js/config.js            site settings (backup booking link, spam check key, form endpoint)
-js/main.js              menu, free trial form
+js/main.js              menu, free trial form (sends to functions/api/free-trial.js)
 js/booking.js           the booking calendar, and the reschedule/cancel page
 booking.html            page clients open from their email to reschedule or cancel
 functions/              booking backend (Cloudflare Pages Functions): Google Calendar, Gmail
@@ -126,17 +126,15 @@ The booking form has a hidden spam trap already. If spam bookings ever get throu
 - **"We couldn't load the calendar"**: Google refused the request. In the Pages project open **Deployments → (latest) → Functions → Real-time logs** and load the page again to see why. `invalid_grant` means the refresh token is wrong or expired: repeat step 7 of Part A (and check step 5), then update `GOOGLE_REFRESH_TOKEN`.
 - **Bookings work but no emails arrive**: check that Gmail API is enabled (Part A step 3) and that you allowed the Gmail permission in step 7.
 
-## 3. Turn on the free trial form
+## 3. Free trial requests
 
-1. Create a free account at https://formspree.io and a new form. Set it to email info@cypresspropertyservices.net (or whichever inbox you want).
-2. Copy the form endpoint, which looks like `https://formspree.io/f/abcdwxyz`.
-3. Paste it into `js/config.js`:
+The free trial form under the calendar needs no extra setup: it uses the same Google connection as the booking calendar. Free trials are not booked on the calendar. When someone sends the form:
 
-```js
-freeTrialFormEndpoint: "https://formspree.io/f/abcdwxyz",
-```
+- You get an email at info@cypresspropertyservices.net with everything they entered: company, company phone, properties managed, their name, role, email and direct phone, the property address and type, and the requested date and time. Replying to it writes straight to them.
+- They get an email saying the request was received and isn't booked until you confirm.
+- Nothing is added to your calendar. Contact them, agree on a time, and add it to your calendar yourself (or book it for them in the calendar as a Move-In, Move-Out, Tenant in Place or Commercial inspection, which sends them the usual confirmation and reminder).
 
-The free plan allows 50 submissions a month. The form sends: company name, address, phone, website, portfolio size; the booking person's name, role, email and phone; the property address, rental or commercial, requested date and time, notes, and the one-per-company acknowledgement. Until the endpoint is set, the form asks visitors to call or text.
+The calendar's inspection types are set in `functions/_lib/settings.js` and no longer include Free Trial.
 
 ## 4. Add the sample report
 
