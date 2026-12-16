@@ -18,7 +18,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- Promo bar -->
-<div class="promo-bar"><div class="container promo-inner"><span class="promo-area">Proudly serving Monterey and Santa Cruz counties</span><a href="#free-trial">Book a free trial inspection today! <span>Claim yours</span></a></div></div>
+<div class="promo-bar"><div class="container promo-inner"><span class="promo-area">Proudly serving Monterey and Santa Cruz counties</span><a href="free-trial.html">Book a free trial inspection today! <span>Claim yours</span></a></div></div>
 
 <!-- Header -->
 <header class="site-header">
@@ -32,7 +32,7 @@
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="#services">Inspection Services</a>
-      <a href="#report">Sample Report</a>
+      <a href="sample-report.pdf" target="_blank" rel="noopener">Sample Report</a>
       <a class="nav-phone" href="tel:+18312759200">(831) 275-9200</a>
       <a class="btn btn-accent" href="#schedule">Schedule Inspection</a>
     </nav>
@@ -51,7 +51,7 @@
       <p class="hero-sub">Move-in/move-out, tenant-in-place and commercial inspections, with time-stamped photos of every room.</p>
       <div class="hero-actions">
         <a class="btn btn-accent btn-xl" href="#schedule">Schedule Inspection</a>
-        <a class="btn btn-outline btn-xl" href="#report">View Sample Report</a>
+        <a class="btn btn-outline btn-xl" href="sample-report.pdf" target="_blank" rel="noopener">View Sample Report</a>
       </div>
     </div>
     <a class="hero-fan" href="sample-report.pdf" target="_blank" rel="noopener" aria-label="Open the sample report">
@@ -119,38 +119,6 @@
   </div>
 </section>
 
-<!-- Report showcase -->
-<section id="report" class="report">
-  <div class="container section">
-    <h2 class="section-title">What's in your report</h2>
-
-    <div class="report-grid">
-      <a class="report-page" href="sample-report.pdf#page=1" target="_blank" rel="noopener">
-        <div class="report-thumb" style="background-image: url('images/report/page-01.jpg')"></div>
-      </a>
-      <a class="report-page" href="sample-report.pdf#page=2" target="_blank" rel="noopener">
-        <div class="report-thumb" style="background-image: url('images/report/page-02.jpg')"></div>
-      </a>
-      <a class="report-page" href="sample-report.pdf#page=3" target="_blank" rel="noopener">
-        <div class="report-thumb" style="background-image: url('images/report/page-03.jpg')"></div>
-      </a>
-      <a class="report-page" href="sample-report.pdf#page=8" target="_blank" rel="noopener">
-        <div class="report-thumb" style="background-image: url('images/report/page-08.jpg')"></div>
-      </a>
-      <a class="report-page" href="sample-report.pdf#page=10" target="_blank" rel="noopener">
-        <div class="report-thumb" style="background-image: url('images/report/page-10.jpg')"></div>
-      </a>
-      <a class="report-page" href="sample-report.pdf#page=11" target="_blank" rel="noopener">
-        <div class="report-thumb" style="background-image: url('images/report/page-11.jpg')"></div>
-      </a>
-    </div>
-
-    <div class="report-cta">
-      <a class="btn btn-ink btn-xxl" href="sample-report.pdf" target="_blank" rel="noopener">View the Full Sample Report</a>
-    </div>
-  </div>
-</section>
-
 <!-- Schedule -->
 <section id="schedule" class="schedule">
   <div class="container section">
@@ -171,59 +139,15 @@
   </div>
 </section>
 
-<!-- Free trial -->
-<section id="free-trial" class="trial">
-  <div class="container section trial-inner">
-    <div class="trial-intro">
+<!-- Free trial banner -->
+<section id="free-trial" class="trial-banner">
+  <div class="container trial-banner-inner">
+    <div>
       <span class="pill">Free trial</span>
       <h2>Book a free trial inspection today!</h2>
-      <ul class="trial-terms">
-        <li>See the report for yourself on one of your own properties, at no cost.</li>
-        <li>We'll confirm your date and time by phone or email within one business day.</li>
-      </ul>
+      <p>See the report for yourself on one of your own properties, at no cost. One per company.</p>
     </div>
-
-    <form id="trial-form" class="trial-form" novalidate>
-      <input type="hidden" name="_subject" value="Free trial inspection request">
-      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-      <fieldset>
-        <label class="full">Company name<input type="text" name="company_name" required autocomplete="organization"></label>
-        <label>Company phone<input type="tel" name="company_phone" required autocomplete="tel"></label>
-        <label><span>Properties managed <span class="opt">(optional)</span></span><input type="text" name="portfolio_size" placeholder="e.g. 40 units"></label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Person booking</legend>
-        <label>Full name<input type="text" name="contact_name" required autocomplete="name"></label>
-        <label>Role / title<input type="text" name="contact_role" placeholder="e.g. Property manager"></label>
-        <label>Email<input type="email" name="email" required autocomplete="email"></label>
-        <label>Direct phone<input type="tel" name="contact_phone" required autocomplete="tel"></label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Property to inspect</legend>
-        <label class="full">Property address<input type="text" name="property_address" required placeholder="Street, unit, city, ZIP"></label>
-        <div class="full radio-group" role="radiogroup" aria-label="Property type">
-          <span class="radio-label">Property type</span>
-          <label class="radio"><input type="radio" name="property_type" value="Residential rental" required> Residential rental</label>
-          <label class="radio"><input type="radio" name="property_type" value="Commercial space"> Commercial space</label>
-        </div>
-        <label>Requested date<input type="date" name="requested_date" required></label>
-        <label>Preferred time
-          <select name="requested_time" required>
-            <option value="">Choose a time</option>
-            <option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
-            <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>
-            <option>4:00 PM</option><option>5:00 PM</option><option>Flexible</option>
-          </select>
-        </label>
-        <label class="full check"><input type="checkbox" name="terms_ack" value="yes" required> I understand the free trial is limited to one inspection per company, for one rental or one commercial property.</label>
-      </fieldset>
-
-      <button type="submit" class="btn btn-accent btn-block">Request my free inspection</button>
-      <p id="trial-status" class="form-status" role="status" hidden></p>
-    </form>
+    <a class="btn btn-light btn-xl" href="free-trial.html">Request your free trial</a>
   </div>
 </section>
 
