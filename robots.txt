@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /booking.html
+
+Sitemap: https://cypresspropertyservices.net/sitemap.xml
