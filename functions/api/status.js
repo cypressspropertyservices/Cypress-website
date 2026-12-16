@@ -22,7 +22,9 @@ export async function onRequestGet({ env }) {
     }
   }
   const ready = google === "ok" && NAMES.every((n) => env[n]);
-  return new Response(JSON.stringify({ ready, settings, google }, null, 2), {
+  // Names only (never values) of every setting this deployment can see, to spot typos or spaces.
+  const names_seen = Object.keys(env || {}).filter((n) => n !== "ASSETS").map((n) => JSON.stringify(n));
+  return new Response(JSON.stringify({ ready, settings, google, names_seen, check_version: 2 }, null, 2), {
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
   });
 }
