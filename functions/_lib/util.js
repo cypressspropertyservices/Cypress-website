@@ -84,7 +84,8 @@ export function validateBooking(body) {
     company: clean(body.company, 150),
     phone: clean(body.phone, 40),
     address: clean(body.address, 300),
-    properties: clean(body.properties, 60)
+    properties: clean(body.properties, 60),
+    access: clean(body.access, 1000)
   };
   if (SETTINGS.inspectionTypes.indexOf(d.type) === -1) return { error: "Please choose an inspection type." };
   if (d.name.length < 2) return { error: "Please enter your name." };
@@ -92,6 +93,7 @@ export function validateBooking(body) {
   if (!d.company) return { error: "Please enter your company name." };
   if (d.phone.replace(/\D/g, "").length < 10) return { error: "Please enter a phone number with area code." };
   if (d.address.length < 5) return { error: "Please enter the property address." };
+  if (d.access.length < 3) return { error: "Please tell us how we'll pick up keys or get into the lockbox." };
   return { data: d };
 }
 
@@ -125,6 +127,7 @@ export function bookingFromEvent(ev) {
     phone: p.cps_phone || "",
     address: p.cps_address || ev.location || "",
     properties: p.cps_props || "",
+    access: p.cps_access || "",
     seq: +(p.cps_seq || 0),
     bookedAt: +(p.cps_booked_at || 0),
     remindedFor: p.cps_reminded_for || "",
@@ -142,6 +145,7 @@ export function eventDescription(b, link) {
     "Company phone: " + b.phone,
     "Property address: " + b.address,
     "Number of properties: " + (b.properties || "not given"),
+    "Key pickup / lockbox: " + (b.access || "not given"),
     "",
     "Booked online at " + SETTINGS.businessName + ".",
     "Reschedule or cancel (emails the client): " + link
@@ -165,6 +169,7 @@ export function eventBody(b, link, start, end, extra) {
         cps_phone: b.phone,
         cps_address: b.address.slice(0, 1000),
         cps_props: b.properties,
+        cps_access: (b.access || "").slice(0, 1000),
         cps_seq: String(b.seq || 0),
         cps_booked_at: String(b.bookedAt || Date.now()),
         cps_reminded_for: ""

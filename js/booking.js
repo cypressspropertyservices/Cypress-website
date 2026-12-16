@@ -300,6 +300,7 @@
             '<label>Company phone<input type="tel" name="phone" required autocomplete="tel" maxlength="40"></label>' +
             '<label class="full">Property address<input type="text" name="address" required placeholder="Street, unit, city, ZIP" autocomplete="street-address" maxlength="300"></label>' +
             '<label><span>Number of properties <span class="opt">(optional)</span></span><input type="text" name="properties" placeholder="e.g. 1, or 12 units" maxlength="60"></label>' +
+            '<label class="full">Key pickup / lockbox details<textarea name="access" rows="3" required maxlength="1000" placeholder="Where we pick up keys, or the lockbox location and code"></textarea></label>' +
           "</div>" +
           '<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
           '<div class="bk-turnstile"></div>' +
@@ -323,7 +324,7 @@
         btn.disabled = true;
         btn.textContent = "Booking…";
         var body = { start: iso, turnstileToken: ts && ts.token };
-        ["type", "name", "email", "company", "phone", "address", "properties", "website"].forEach(function (k) {
+        ["type", "name", "email", "company", "phone", "address", "properties", "access", "website"].forEach(function (k) {
           body[k] = form.elements[k].value;
         });
         api("/book", body).then(function (j) {
