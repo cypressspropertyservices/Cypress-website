@@ -353,6 +353,6 @@ input, select, textarea, button { font: inherit; }
 .trial-banner .trial-terms li::after { border-color: var(--accent); }
 
 /* Customizable reports line, under the inspection cards */
-.custom-note { display: flex; align-items: flex-start; justify-content: center; gap: 10px; margin: 32px 0 0; color: var(--green); font-size: 17px; font-weight: 600; line-height: 1.45; text-align: left; }
+.custom-note { display: flex; align-items: flex-start; justify-content: flex-start; gap: 10px; margin: 32px 0 0; color: var(--green); font-size: 17px; font-weight: 600; line-height: 1.45; text-align: left; }
 .custom-note svg { flex: none; width: 22px; height: 22px; margin-top: 1px; padding: 3px; border-radius: 50%; background: var(--green); fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 760px) { .custom-note { justify-content: flex-start; font-size: 16px; } }
+@media (max-width: 760px) { .custom-note { font-size: 16px; } }
