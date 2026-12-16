@@ -139,7 +139,7 @@ input, select, textarea, button { font: inherit; }
 .trial { background: var(--charcoal); color: #fff; }
 .trial-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
 .pill { display: inline-block; background: #fff; color: var(--ink); font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
-.trial-intro h2 { font-size: clamp(32px, 4vw, 44px); margin-top: 16px; }
+.trial-intro h2 { font-size: clamp(32px, 4vw, 44px); margin-top: 0; }
 .trial-intro p { font-size: 18px; color: #DCE9E1; }
 .trial-terms { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 16px; font-size: 18px; font-weight: 500; line-height: 1.45; }
 .trial-terms li { padding-left: 34px; position: relative; }
@@ -346,18 +346,17 @@ input, select, textarea, button { font: inherit; }
 /* Free trial banner (homepage) and free trial page */
 .trial-banner { background: var(--accent); color: #fff; }
 .trial-banner-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding-top: 40px; padding-bottom: 40px; }
-.trial-banner h2 { font-size: clamp(24px, 3vw, 32px); margin-top: 10px; }
+.trial-banner h2 { font-size: clamp(24px, 3vw, 32px); margin-top: 0; }
 .trial-banner p { margin: 8px 0 0; color: #DCE9E1; font-size: 17px; }
 .trial-page h1 { font-size: clamp(32px, 4vw, 44px); margin-top: 0; }
 .trial-banner .trial-terms { margin: 16px 0 0; gap: 10px; font-size: 16px; }
 .trial-banner .trial-terms li::after { border-color: var(--accent); }
 
 /* Customizable reports notice, beside the Inspection Services heading */
-.services-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; margin-bottom: 32px; }
-.services-head .section-title { margin: 0; white-space: nowrap; }
-.custom-note { display: flex; align-items: flex-start; gap: 10px; max-width: 430px; margin: 0; color: var(--green); font-size: 17px; font-weight: 600; line-height: 1.45; }
+.services-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 32px; }
+.services-head .section-title { margin: 0; }
+.custom-note { display: flex; align-items: flex-start; gap: 10px; margin: 0; color: var(--green); font-size: 17px; font-weight: 600; line-height: 1.45; }
 .custom-note svg { flex: none; width: 22px; height: 22px; margin-top: 1px; padding: 3px; border-radius: 50%; background: var(--green); fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 1000px) {
-  .services-head { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 28px; }
-  .custom-note { margin: 0; font-size: 16px; }
+  .custom-note { font-size: 16px; }
 }
