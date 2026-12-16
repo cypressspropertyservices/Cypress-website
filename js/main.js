@@ -18,7 +18,7 @@
     });
   }
 
-  /* Free trial form */
+  /* Complimentary inspection request form (complimentary-inspection.html) */
   var form = document.getElementById("trial-form");
   if (form) {
     var dateInput = form.querySelector('input[type="date"]');
@@ -39,26 +39,29 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      if (!cfg.freeTrialFormEndpoint) {
-        show("Online requests are not switched on yet. Please call or text " + cfg.phoneDisplay + " to book your free trial.", false);
-        return;
-      }
       var btn = form.querySelector('button[type="submit"]');
+      var label = btn.textContent;
       btn.disabled = true;
       btn.textContent = "Sending…";
-      fetch(cfg.freeTrialFormEndpoint, {
+      // Sent to the site's own backend (functions/api/free-trial.js): it emails the request
+      // to the business and a receipt to the client. Nothing is put on the calendar.
+      var data = {};
+      new FormData(form).forEach(function (v, k) { data[k] = v; });
+      fetch((cfg.bookingApi || "/api") + "/free-trial", {
         method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" }
+        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json", Accept: "application/json" }
       }).then(function (res) {
-        if (!res.ok) throw new Error("bad status");
-        form.reset();
-        show("Thank you! We received your request and will confirm your free inspection within one business day.", true);
-      }).catch(function () {
-        show("Sorry, that didn't go through. Please try again, or call or text " + cfg.phoneDisplay + ".", false);
+        return res.json().catch(function () { return {}; }).then(function (j) {
+          if (!res.ok || !j.ok) throw new Error(j.message || "");
+          form.reset();
+          show("Thank you! We received your request and emailed you a copy. We'll contact you within one business day to confirm your complimentary inspection. It isn't booked until we confirm.", true);
+        });
+      }).catch(function (err) {
+        show((err && err.message ? err.message + " " : "Sorry, that didn't go through. ") + "You can also call or text " + cfg.phoneDisplay + ".", false);
       }).then(function () {
         btn.disabled = false;
-        btn.textContent = "Request my free inspection";
+        btn.textContent = label;
       });
     });
   }

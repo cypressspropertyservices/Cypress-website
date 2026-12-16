@@ -146,8 +146,7 @@ function ownerRows(b) {
     ["Company", b.company],
     ["Company phone", b.phone],
     ["Property", b.address],
-    ["Properties", b.properties || "not given"],
-    ["Access notes", b.notes || "none"]
+    ["Properties", b.properties || "not given"]
   ];
 }
 
@@ -225,4 +224,43 @@ export async function sendOwnerNotice(env, kind, b, link, extra) {
     title + ": " + inspectionLabel(b.type) + ", " + (b.company || b.name) + ", " + formatLong(b.start, TZ),
     title, intro, ownerRows(b), buttons,
     "Reply to this email to write to the client.", null, b.email);
+}
+
+/* Complimentary inspection requests: nothing goes on the calendar until the business confirms. */
+function trialRows(t) {
+  return [
+    ["Company", t.company],
+    ["Company phone", t.companyPhone],
+    ["Properties managed", t.portfolio || "not given"],
+    ["Name", t.name],
+    ["Role", t.role || "not given"],
+    ["Email", t.email],
+    ["Direct phone", t.phone],
+    ["Property", t.address],
+    ["Property type", t.propertyType],
+    ["Requested date", t.dateLabel],
+    ["Preferred time", t.time],
+    ["Access details", t.access || "not given"]
+  ];
+}
+
+export async function sendTrialRequestToOwner(env, t) {
+  return mail(env, ownerEmail(env),
+    "Complimentary Inspection request: " + t.company + ", " + t.dateLabel,
+    "New Complimentary Inspection request",
+    "Someone requested a Complimentary Inspection. Nothing was added to your calendar. Contact them to confirm a time, then add it to your calendar.",
+    trialRows(t), [],
+    "Reply to this email to write to " + t.name + ".", null, t.email);
+}
+
+export async function sendTrialReceipt(env, t) {
+  const first = t.name.split(" ")[0];
+  return mail(env, t.email,
+    "We received your Complimentary Inspection request",
+    "Thanks, we got your request",
+    "Hi " + first + ", thanks for requesting a Complimentary Inspection with " + SETTINGS.businessName +
+      ". It isn't booked yet: we'll contact you within one business day to confirm the date and time.",
+    trialRows(t).filter(([k]) => ["Company", "Property", "Property type", "Requested date", "Preferred time"].indexOf(k) !== -1),
+    [],
+    "The Complimentary Inspection is for your first booking with us, one per firm. " + help);
 }
