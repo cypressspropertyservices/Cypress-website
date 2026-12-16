@@ -356,3 +356,6 @@ input, select, textarea, button { font: inherit; }
 .custom-note { display: flex; align-items: flex-start; justify-content: flex-start; gap: 10px; margin: 32px 0 0; color: var(--green); font-size: 17px; font-weight: 600; line-height: 1.45; text-align: left; }
 .custom-note svg { flex: none; width: 22px; height: 22px; margin-top: 1px; padding: 3px; border-radius: 50%; background: var(--green); fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 760px) { .custom-note { font-size: 16px; } }
+.bk-back-btn { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 14px; padding: 8px 14px 8px 8px; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--green); font-weight: 600; font-size: 15px; cursor: pointer; }
+.bk-back-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bk-back-btn:hover { background: var(--mint); }

@@ -23,13 +23,13 @@ function ownerEmail(env) {
 
 /* Builds a MIME message (HTML + plain text, optional .ics) and sends it through Gmail. */
 async function send(env, { to, subject, html, text, ics, replyTo }) {
-  const from = env.MAIL_FROM || ownerEmail(env);
+  const from = env.MAIL_FROM || SETTINGS.fromEmail || ownerEmail(env);
   const alt = "alt_" + crypto.randomUUID().replace(/-/g, "");
   const mixed = "mix_" + crypto.randomUUID().replace(/-/g, "");
   const lines = [
     "From: " + encodeHeader(SETTINGS.businessName) + " <" + from + ">",
     "To: " + to,
-    "Reply-To: " + (replyTo || ownerEmail(env)),
+    "Reply-To: " + (replyTo || from),
     "Subject: " + encodeHeader(subject),
     "MIME-Version: 1.0",
     "Content-Type: multipart/mixed; boundary=\"" + mixed + "\"",

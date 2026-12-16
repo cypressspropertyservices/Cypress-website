@@ -97,7 +97,7 @@ Use the Google account whose calendar you book inspections on, ideally the one t
    Optional settings (type **Text**):
    - `SITE_URL`: your site's address, for example `https://cypresspropertyservices.net`, used in email links. Without it, links use whatever address the client booked from.
    - `OWNER_EMAIL`: where your booking notices go, and the reply-to address. Default info@cypresspropertyservices.net.
-   - `MAIL_FROM`: the "from" address on emails. Default is `OWNER_EMAIL`. It must be your Google account's own address or one of its Gmail "Send mail as" addresses; if it isn't, Gmail sends from the account's own address instead.
+   - `MAIL_FROM`: the "from" address on client emails, if you want something other than inspections@cypresspropertyservices.net (the default, set in `functions/_lib/settings.js`). See "Sending from inspections@" below.
    - `CALENDAR_ID`: the calendar bookings go on. Default is your main calendar. To use another of your calendars, copy its **Calendar ID** from Google Calendar **Settings → (the calendar) → Integrate calendar**.
    - `BUSY_CALENDAR_IDS`: other calendars, comma separated, whose events should also block booking times (for example a personal calendar shared with this account).
 3. Open **Deployments**, and on the latest one choose **Retry deployment** (settings only apply to new deployments).
@@ -119,6 +119,18 @@ Clients get one reminder about 24 hours before. Someone who books (or reschedule
 ### Part D (optional): spam protection
 
 The booking form has a hidden spam trap already. If spam bookings ever get through, turn on Cloudflare Turnstile (free): in the Cloudflare dashboard open **Turnstile → Add widget**, add your domain(s), and choose **Managed**. Put the **site key** in `js/config.js` as `turnstileSiteKey`, and add the **secret key** to the Pages project as a Secret named `TURNSTILE_SECRET_KEY`, then redeploy.
+
+### Sending from inspections@cypresspropertyservices.net
+
+Client emails go out through the Gmail account you connected in Part A. Gmail only puts inspections@cypresspropertyservices.net in the "From" line once that address is a verified **Send mail as** address on that account; until then it uses the account's own address. One-time setup:
+
+1. The address must exist as a real mailbox (or an alias that delivers to one) with your domain's email provider, because Gmail sends it a verification code.
+2. In Gmail on the connected account, open **Settings (gear) → See all settings → Accounts and Import → Send mail as → Add another email address**.
+3. Name `Cypress Property Services`, address `inspections@cypresspropertyservices.net`. Leave **Treat as an alias** ticked. Click **Next**.
+4. Enter your email provider's outgoing (SMTP) server details for that address: server, port (usually 587, TLS), username (usually the full address) and its password. For Google Workspace that's `smtp.gmail.com`, port 587, and an [app password](https://myaccount.google.com/apppasswords).
+5. Open the verification email that arrives at inspections@ and click the link (or type the code).
+
+Nothing needs redeploying: the next booking email comes from inspections@. Replies from clients go to inspections@ as well; your new-booking notices still go to info@.
 
 ### If something goes wrong
 

@@ -37,5 +37,9 @@ export const SETTINGS = {
   ],
 
   phoneDisplay: "(831) 275-9200",
-  ownerEmail: "info@cypresspropertyservices.net"
+  ownerEmail: "info@cypresspropertyservices.net",
+  // Address client emails come from (and replies go to). Gmail only uses it once it is a
+  // verified "Send mail as" address on the connected Google account (see README); until
+  // then Gmail sends from the account's own address.
+  fromEmail: "inspections@cypresspropertyservices.net"
 };

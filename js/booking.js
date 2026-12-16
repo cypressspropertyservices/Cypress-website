@@ -243,6 +243,9 @@
   function initBooking(app) {
     var fallback = document.getElementById("booking-embed");
     var picker;
+    // What the client has typed so far. Kept when they go back to change the time.
+    var draft = {};
+    var FIELDS = ["type", "name", "email", "company", "phone", "address", "properties", "access"];
 
     app.innerHTML =
       '<div class="bk-card">' +
@@ -286,6 +289,7 @@
         return '<label class="bk-chip"><input type="radio" name="type" value="' + esc(t) + '" required><span>' + esc(t) + "</span></label>";
       }).join("");
       stages.form.innerHTML =
+        '<button type="button" class="bk-back-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back to times</button>' +
         '<div class="bk-summary">' +
           '<div class="bk-summary-when">' + ICON_CLOCK + "<div><strong>" + esc(fmtWhen(iso, s.timezone)) + "</strong><span>" + s.durationMinutes / 60 + "-hour inspection</span></div></div>" +
           '<button type="button" class="bk-link bk-change">Change time</button>' +
@@ -313,7 +317,21 @@
       var form = stages.form.querySelector("form");
       var err = stages.form.querySelector(".bk-error");
       var ts = renderTurnstile(stages.form.querySelector(".bk-turnstile"));
-      stages.form.querySelector(".bk-change").addEventListener("click", function () { show("pick"); });
+      // Fill in anything typed before going back, and remember new typing.
+      FIELDS.forEach(function (k) {
+        if (!draft[k]) return;
+        var el = form.elements[k];
+        if (k === "type") {
+          var r = form.querySelector('input[name="type"][value="' + draft.type.replace(/"/g, '\\"') + '"]');
+          if (r) r.checked = true;
+        } else if (el) el.value = draft[k];
+      });
+      function save() { FIELDS.forEach(function (k) { if (form.elements[k]) draft[k] = form.elements[k].value; }); }
+      form.addEventListener("input", save);
+      form.addEventListener("change", save);
+      function back() { save(); show("pick"); }
+      stages.form.querySelector(".bk-change").addEventListener("click", back);
+      stages.form.querySelector(".bk-back-btn").addEventListener("click", back);
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         err.hidden = true;
@@ -339,13 +357,14 @@
             picker.selectedDate = null;
             picker.render(true);
             err.innerHTML = esc(j.message) + ' <button type="button" class="bk-link bk-repick">Pick another time</button>';
-            err.querySelector(".bk-repick").addEventListener("click", function () { show("pick"); });
+            err.querySelector(".bk-repick").addEventListener("click", back);
           }
         });
       });
     }
 
     function showDone(j, body) {
+      draft = {};
       var s = picker.settings;
       stages.done.innerHTML =
         '<div class="bk-done">' + ICON_CHECK +
@@ -356,7 +375,7 @@
             "<li>" + ICON_PIN + "<span>" + esc(body.address) + "</span></li>" +
           "</ul>" +
           "<p>We've emailed a confirmation and calendar invite to <strong>" + esc(j.email) + "</strong>, and we'll send a reminder the day before.</p>" +
-          '<div class="bk-done-actions"><a class="btn btn-outline" href="' + esc(j.manageUrl) + '">Reschedule or cancel</a></div>' +
+          '<div class="bk-done-actions"><a class="btn btn-outline" href="' + esc(j.manageUrl) + '" target="_blank" rel="noopener">Reschedule or cancel (opens in a new tab)</a></div>' +
         "</div>";
       show("done");
       picker.cache = {};
