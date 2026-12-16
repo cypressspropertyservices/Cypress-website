@@ -347,6 +347,11 @@ input, select, textarea, button { font: inherit; }
 .trial-banner-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding-top: 40px; padding-bottom: 40px; }
 .trial-banner h2 { font-size: clamp(24px, 3vw, 32px); margin-top: 10px; }
 .trial-banner p { margin: 8px 0 0; color: #DCE9E1; font-size: 17px; }
-.trial-page h1 { font-size: clamp(32px, 4vw, 44px); margin-top: 16px; }
+.trial-page h1 { font-size: clamp(32px, 4vw, 44px); margin-top: 0; }
 .trial-banner .trial-terms { margin: 16px 0 0; gap: 10px; font-size: 16px; }
 .trial-banner .trial-terms li::after { border-color: var(--accent); }
+
+/* Customizable reports notice */
+.custom-note { display: flex; align-items: center; gap: 14px; margin: 28px 0 0; padding: 18px 22px; background: var(--accent); color: #fff; border-radius: 12px; font-size: 18px; font-weight: 600; }
+.custom-note svg { flex: none; width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+@media (max-width: 600px) { .custom-note { font-size: 16px; padding: 16px 18px; } }
