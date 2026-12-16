@@ -352,6 +352,5 @@ input, select, textarea, button { font: inherit; }
 .trial-banner .trial-terms li::after { border-color: var(--accent); }
 
 /* Customizable reports notice */
-.custom-note { display: flex; align-items: center; gap: 14px; margin: 28px 0 0; padding: 18px 22px; background: var(--accent); color: #fff; border-radius: 12px; font-size: 18px; font-weight: 600; }
-.custom-note svg { flex: none; width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
-@media (max-width: 600px) { .custom-note { font-size: 16px; padding: 16px 18px; } }
+.custom-note { width: fit-content; max-width: 100%; margin: 32px auto 0; padding: 20px 32px; background: #fff; color: var(--ink); border: 1px solid #DCE3DE; border-radius: 14px; box-shadow: 0 6px 18px rgba(31,36,33,.08); font-size: 19px; font-weight: 700; text-align: center; }
+@media (max-width: 600px) { .custom-note { font-size: 16px; padding: 16px 20px; } }
