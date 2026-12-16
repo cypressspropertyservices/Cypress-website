@@ -30,7 +30,6 @@ export const SETTINGS = {
   reminderHoursBefore: 24, // reminder email goes out about this long before
 
   inspectionTypes: [
-    "Free Trial",
     "Move-In",
     "Move-Out",
     "Tenant in Place",

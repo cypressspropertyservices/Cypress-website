@@ -84,8 +84,7 @@ export function validateBooking(body) {
     company: clean(body.company, 150),
     phone: clean(body.phone, 40),
     address: clean(body.address, 300),
-    properties: clean(body.properties, 60),
-    notes: clean(body.notes, 1500)
+    properties: clean(body.properties, 60)
   };
   if (SETTINGS.inspectionTypes.indexOf(d.type) === -1) return { error: "Please choose an inspection type." };
   if (d.name.length < 2) return { error: "Please enter your name." };
@@ -109,7 +108,7 @@ export async function verifyTurnstile(env, token, ip) {
 }
 
 export function inspectionLabel(type) {
-  return type === "Free Trial" ? "Free Trial Inspection" : type + " Inspection";
+  return type + " Inspection";
 }
 
 /* Reads a booking back out of its Google Calendar event. */
@@ -126,7 +125,6 @@ export function bookingFromEvent(ev) {
     phone: p.cps_phone || "",
     address: p.cps_address || ev.location || "",
     properties: p.cps_props || "",
-    notes: p.cps_notes || "",
     seq: +(p.cps_seq || 0),
     bookedAt: +(p.cps_booked_at || 0),
     remindedFor: p.cps_reminded_for || "",
@@ -144,7 +142,6 @@ export function eventDescription(b, link) {
     "Company phone: " + b.phone,
     "Property address: " + b.address,
     "Number of properties: " + (b.properties || "not given"),
-    "Access notes: " + (b.notes || "none"),
     "",
     "Booked online at " + SETTINGS.businessName + ".",
     "Reschedule or cancel (emails the client): " + link
@@ -168,7 +165,6 @@ export function eventBody(b, link, start, end, extra) {
         cps_phone: b.phone,
         cps_address: b.address.slice(0, 1000),
         cps_props: b.properties,
-        cps_notes: b.notes.slice(0, 1000),
         cps_seq: String(b.seq || 0),
         cps_booked_at: String(b.bookedAt || Date.now()),
         cps_reminded_for: ""
