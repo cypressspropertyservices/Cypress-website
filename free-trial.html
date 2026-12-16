@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free trial inspection | Cypress Property Services</title>
+<meta name="description" content="Move-in/move-out, tenant-in-place and commercial property inspections across Monterey and Santa Cruz counties. Detailed PDF reports with time-stamped photos, delivered within 24 hours.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<meta property="og:title" content="Cypress Property Services">
+<meta property="og:description" content="Property inspections in Monterey and Santa Cruz counties. Reports in 24 hours.">
+<meta property="og:type" content="website">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Promo bar -->
+<div class="promo-bar"><div class="container promo-inner"><span class="promo-area">Proudly serving Monterey and Santa Cruz counties</span><a href="#trial-form">Book a free trial inspection today! <span>Claim yours</span></a></div></div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Cypress Property Services, home">
+      <img class="brand-mark" src="images/logo-mark.png" alt="" width="873" height="407">
+      <img class="brand-text" src="images/logo-text.png" alt="Cypress Property Services" width="1139" height="232">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html#services">Inspection Services</a>
+      <a href="sample-report.pdf" target="_blank" rel="noopener">Sample Report</a>
+      <a class="nav-phone" href="tel:+18312759200">(831) 275-9200</a>
+      <a class="btn btn-accent" href="index.html#schedule">Schedule Inspection</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section id="free-trial" class="trial trial-page">
+  <div class="container section trial-inner">
+    <div class="trial-intro">
+      <span class="pill">Free trial</span>
+      <h1>Book a free trial inspection today!</h1>
+      <ul class="trial-terms">
+        <li>One free inspection per company, on one rental or one commercial property.</li>
+        <li>See the report for yourself on one of your own properties, at no cost.</li>
+        <li>We'll confirm your date and time by phone or email within one business day.</li>
+      </ul>
+    </div>
+
+    <form id="trial-form" class="trial-form" novalidate>
+      <input type="hidden" name="_subject" value="Free trial inspection request">
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <fieldset>
+        <label class="full">Company name<input type="text" name="company_name" required autocomplete="organization"></label>
+        <label>Company phone<input type="tel" name="company_phone" required autocomplete="tel"></label>
+        <label><span>Properties managed <span class="opt">(optional)</span></span><input type="text" name="portfolio_size" placeholder="e.g. 40 units"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Person booking</legend>
+        <label>Full name<input type="text" name="contact_name" required autocomplete="name"></label>
+        <label>Role / title<input type="text" name="contact_role" placeholder="e.g. Property manager"></label>
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Direct phone<input type="tel" name="contact_phone" required autocomplete="tel"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Property to inspect</legend>
+        <label class="full">Property address<input type="text" name="property_address" required placeholder="Street, unit, city, ZIP"></label>
+        <div class="full radio-group" role="radiogroup" aria-label="Property type">
+          <span class="radio-label">Property type</span>
+          <label class="radio"><input type="radio" name="property_type" value="Residential rental" required> Residential rental</label>
+          <label class="radio"><input type="radio" name="property_type" value="Commercial space"> Commercial space</label>
+        </div>
+        <label>Requested date<input type="date" name="requested_date" required></label>
+        <label>Preferred time
+          <select name="requested_time" required>
+            <option value="">Choose a time</option>
+            <option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+            <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>
+            <option>4:00 PM</option><option>5:00 PM</option><option>Flexible</option>
+          </select>
+        </label>
+        <label class="full check"><input type="checkbox" name="terms_ack" value="yes" required> I understand the free trial is limited to one inspection per company, for one rental or one commercial property.</label>
+      </fieldset>
+
+      <button type="submit" class="btn btn-accent btn-block">Request my free inspection</button>
+      <p id="trial-status" class="form-status" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><img class="footer-logo" src="images/logo.png" alt="Cypress Property Services" width="1139" height="644"></div>
+    <div><div class="footer-h">Contact</div><a href="tel:+18312759200">(831) 275-9200</a><br><a class="nowrap" href="mailto:info@cypresspropertyservices.net">info@cypresspropertyservices.net</a></div>
+    <div><div class="footer-h">Inspection Services</div><a href="index.html#services">Move-In / Move-Out</a><br><a href="index.html#services">Tenant-In-Place</a><br><a href="index.html#services">Commercial</a></div>
+  </div>
+  <div class="container footer-bottom">&copy; <span id="year">2026</span> Cypress Property Services</div>
+</footer>
+
+<!-- Sticky phone bar -->
+<div class="mobile-bar">
+  <a href="tel:+18312759200" class="btn btn-outline-light">Call</a>
+  <a href="index.html#schedule" class="btn btn-accent">Schedule Inspection</a>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
