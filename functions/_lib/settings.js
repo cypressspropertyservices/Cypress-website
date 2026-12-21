@@ -19,7 +19,8 @@ export const SETTINGS = {
     5: ["08:00", "19:00"]  // Friday
   },
   blockedDates: [
-    // "2026-12-25",
+    // Holiday closure
+    "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27",
   ],
 
   durationMinutes: 60,     // length of an inspection
